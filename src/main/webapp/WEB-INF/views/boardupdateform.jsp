@@ -11,7 +11,7 @@
 </head>
 <body>
 <h1>게시판 수정하기</h1>
-<form action="boardupdate.board" method="post">
+<form action="boardupdate.do" method="post">
 <input type="hidden" name="seq" value="${dto.seq}"/>
 <table class="table table-striped" border="1">
 	<tr>
@@ -20,8 +20,7 @@
 	</tr>
 	<tr>
 		<th>글제목</th>
-		<td><input class="form-control" type="text" name="title" 
-							   value="${dto.title}"/></td>
+		<td><input class="form-control" type="text" name="title" value="${dto.title}"/></td>
 	</tr>
 	<tr>
 		<th>글내용</th>
@@ -33,7 +32,7 @@
 		<td colspan="2">
 			<input class="btn btn-primary" type="submit" value="수정완료" />
 			<input class="btn btn-primary" type="button" value="글목록" 
-			  onclick="location.href='boardlist.board'"/>
+			  onclick="location.href='boardlist.do'"/>
 		</td>
 	</tr>
 </table>

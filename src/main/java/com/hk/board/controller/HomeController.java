@@ -36,4 +36,73 @@ public class HomeController {
 		//viewResolver 객체가 페이지를 찾아준다.
 		return "boardlist"; //forward 기능으로 실행됨
 	}
+	
+	//글 추가 폼 이동
+	@RequestMapping(value="/insertboardform.do", method=RequestMethod.GET)
+	public String insertBoardForm() {
+		return "insertboardform";
+	}
+	
+	//글 추가 후 boardlist로 이동
+	@RequestMapping(value="/insertboard.do", method=RequestMethod.POST)
+	public String insertBoard(HkDto dto) {
+							//파라미터 id,title,content -> HkDto가 받아줌
+		boolean isS=hkService.insertBoard(dto);
+		
+		if(isS) {
+			return "redirect:boardlist.do";
+		}
+		
+		else {
+			return "redirect:error.jsp";			
+		}
+	}
+	
+	//상세보기
+	@RequestMapping(value="/boarddetail.do", method=RequestMethod.GET)
+	public String boardDetail(Model model, int seq) {
+		HkDto dto = hkService.getBoard(seq);
+		model.addAttribute("dto", dto);
+		
+		return "boarddetail";
+	}
+	
+	//글 삭제하기
+	@RequestMapping(value="/muldel.do", method= {RequestMethod.GET, RequestMethod.POST} )
+	public String mulDel(String[] seq) {
+		boolean isS=hkService.mulDel(seq);
+		
+		if(isS) {
+			return "redirect:boardlist.do";
+		}
+		
+		else {
+			return "redirect:error.jsp";
+		}
+	}
+	
+	//수정 폼 이동
+	@RequestMapping(value="/boardupdateform.do", method=RequestMethod.GET)
+	public String boardUpdateForm(Model model, int seq) {
+		HkDto dto = hkService.getBoard(seq);
+		model.addAttribute("dto", dto);
+		
+		return "boardupdateform";
+	}
+	
+	//글 수정 후 boarddetail 이동
+	@RequestMapping(value="/boardupdate.do", method=RequestMethod.POST)
+	public String boardUpdate(HkDto dto) {
+							//파라미터 seq,title,content -> HkDto가 받아줌
+		boolean isS=hkService.updateBoard(dto);
+								
+		
+		if(isS) {
+			return "redirect:boarddetail.do?seq="+dto.getSeq();
+		}
+		
+		else {
+			return "redirect:error.jsp";
+		}
+	}
 }
